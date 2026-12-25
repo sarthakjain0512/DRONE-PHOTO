@@ -109,7 +109,7 @@ Features are tracked below as **Implemented** (present in the current codebase) 
 | `src/video_renderer.py` | **Implemented** | Frame loop, progress callbacks, and local H.264 MP4 encoding via `imageio-ffmpeg` |
 | `models/selfie_multiclass_256x256.tflite` | **Cached Locally** | MediaPipe portrait segmentation model (`~16.4 MB`, used only in Portrait Cutout Mode) |
 | `requirements.txt` | **Implemented** | Python package dependencies (`streamlit`, `pillow`, `numpy`, `imageio`, `imageio-ffmpeg`, `mediapipe`, which provides `opencv-contrib-python`) |
-| `packages.txt` | **Implemented** | Debian/Ubuntu system dependency (`libgl1`, providing `libGL.so.1`) required by `opencv-contrib-python` on Linux/Streamlit Cloud deployments |
+| `packages.txt` | **Implemented** | Debian/Ubuntu system dependencies (`libgl1` for `libGL.so.1` and `libglib2.0-0` for `libgthread-2.0.so.0`) required by `opencv-contrib-python` on Linux/Streamlit Cloud deployments |
 | `PROJECT_OVERVIEW.md` | **Implemented** | Single source of truth for project documentation |
 | `tests/` | **Planned** | Automated unit and integration tests |
 
@@ -150,7 +150,7 @@ uv run streamlit run app.py
 After launching, open the local URL printed by Streamlit in your terminal (typically `http://localhost:8501`).
 
 ### Linux / Streamlit Cloud System Dependency
-On minimal Debian/Ubuntu deployments (such as Streamlit Community Cloud), `mediapipe` pulls in `opencv-contrib-python`, whose `cv2` shared library requires `libGL.so.1`. The repository root includes [`packages.txt`](packages.txt) with `libgl1` so the host installs that system library automatically without adding conflicting OpenCV wheels to `requirements.txt`.
+On minimal Debian/Ubuntu deployments (such as Streamlit Community Cloud), `mediapipe` pulls in `opencv-contrib-python`, whose `cv2` shared library requires `libGL.so.1` and `libgthread-2.0.so.0`. The repository root includes [`packages.txt`](packages.txt) with `libgl1` and `libglib2.0-0` so the host installs those system libraries automatically without adding conflicting OpenCV wheels to `requirements.txt`.
 
 ---
 
