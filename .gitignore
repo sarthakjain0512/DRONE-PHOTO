@@ -1,0 +1,15 @@
+﻿.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+models/*.tflite
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.mp4
+*.mov
+*.m4v
+*.avi
+uploads/
+generated/
